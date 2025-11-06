@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Directory - Smart Dating Platform</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-heart"></i>
+                <span>Smart Dating</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="users.html" class="nav-link active">Users</a></li>
+                <li class="nav-item"><a href="matching.html" class="nav-link">Matching</a></li>
+                <li class="nav-item"><a href="chat.html" class="nav-link">Chat</a></li>
+                <li class="nav-item"><a href="feedback.html" class="nav-link">Feedback</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-auth">
+                <a href="login.html" class="btn btn-outline">Login</a>
+                <a href="register.html" class="btn btn-primary">Register</a>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search and Filter Section -->
+    <div class="search-section">
+        <h2 style="margin-bottom: 20px;">Discover New Friends</h2>
+        
+        <div class="form-group">
+            <input type="text" class="search-input" placeholder="Search by username or keywords..." style="width: 100%;">
+        </div>
+        
+        <div class="filter-grid">
+            <div class="form-group">
+                <label for="filterAge">Age Range</label>
+                <select id="filterAge" class="filter-select" name="age">
+                    <option value="">All Ages</option>
+                    <option value="18-25">18-25 years</option>
+                    <option value="26-35">26-35 years</option>
+                    <option value="36-45">36-45 years</option>
+                    <option value="46+">46+ years</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="filterGender">Gender</label>
+                <select id="filterGender" class="filter-select" name="gender">
+                    <option value="">All Genders</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="filterInterest">Interests</label>
+                <select id="filterInterest" class="filter-select" name="interest">
+                    <option value="">All Interests</option>
+                    <option value="reading">Reading</option>
+                    <option value="music">Music</option>
+                    <option value="sports">Sports</option>
+                    <option value="travel">Travel</option>
+                    <option value="cooking">Cooking</option>
+                    <option value="gaming">Gaming</option>
+                    <option value="movies">Movies</option>
+                    <option value="art">Art</option>
+                    <option value="technology">Technology</option>
+                    <option value="photography">Photography</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>&nbsp;</label>
+                <button class="btn btn-primary" onclick="filterUsers()" style="width: 100%;">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Grid -->
+    <div class="container">
+        <div class="user-grid" id="userGrid">
+            <!-- 用户卡片将通过JavaScript动态生成 -->
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Smart Dating Platform</h3>
+                    <p>Providing safe and efficient AI-powered dating services</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="users.html">Users</a></li>
+                        <li><a href="about.html">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p>Email: contact@smartdating.com</p>
+                    <p>Phone: 400-123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Smart Dating Platform. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Mock user data
+        const users = [
+            {
+                id: 1,
+                name: 'David',
+                age: 28,
+                gender: 'male',
+                interests: ['reading', 'music', 'travel'],
+                bio: 'Software engineer who enjoys reading and traveling, looking for like-minded friends.'
+            },
+            {
+                id: 2,
+                name: 'Sarah',
+                age: 25,
+                gender: 'female',
+                interests: ['art', 'photography', 'movies'],
+                bio: 'Designer passionate about art and photography, loves watching movies and exploring new things.'
+            },
+            {
+                id: 3,
+                name: 'Michael',
+                age: 32,
+                gender: 'male',
+                interests: ['sports', 'gaming', 'technology'],
+                bio: 'Sports enthusiast who enjoys basketball and video games, works in IT industry.'
+            },
+            {
+                id: 4,
+                name: 'Emma',
+                age: 29,
+                gender: 'female',
+                interests: ['cooking', 'music', 'travel'],
+                bio: 'Teacher who loves cooking and music, enjoys traveling and making new friends.'
+            },
+            {
+                id: 5,
+                name: 'Alex',
+                age: 26,
+                gender: 'male',
+                interests: ['technology', 'gaming', 'movies'],
+                bio: 'Tech enthusiast who enjoys programming and watching movies, looking to meet interesting people.'
+            },
+            {
+                id: 6,
+                name: 'Sophia',
+                age: 31,
+                gender: 'female',
+                interests: ['reading', 'art', 'photography'],
+                bio: 'Freelancer who loves reading and art, passionate about life and staying positive.'
+            }
+        ];
+
+        // Interest mapping
+        const interestMap = {
+            'reading': 'Reading',
+            'music': 'Music',
+            'sports': 'Sports',
+            'travel': 'Travel',
+            'cooking': 'Cooking',
+            'gaming': 'Gaming',
+            'movies': 'Movies',
+            'art': 'Art',
+            'technology': 'Technology',
+            'photography': 'Photography'
+        };
+
+        // Render user cards
+        function renderUsers(userList = users) {
+            const userGrid = document.getElementById('userGrid');
+            userGrid.innerHTML = '';
+
+            userList.forEach(user => {
+                const userCard = document.createElement('div');
+                userCard.className = 'user-card fade-in';
+                userCard.dataset.userId = user.id;
+                userCard.dataset.age = user.age;
+                userCard.dataset.gender = user.gender;
+                userCard.dataset.interests = user.interests.join(',');
+
+                const initials = user.name.split('').map(n => n[0]).join('');
+                const interestTags = user.interests.map(interest => 
+                    `<span class="tag">${interestMap[interest]}</span>`
+                ).join('');
+
+                userCard.innerHTML = `
+                    <div class="user-avatar">${initials}</div>
+                    <div class="user-info">
+                        <h3>${user.name}</h3>
+                        <p>${user.age} years • ${user.gender === 'male' ? 'Male' : 'Female'}</p>
+                        <div class="user-tags">${interestTags}</div>
+                        <p style="color: #666; font-size: 0.9em; margin: 10px 0;">${user.bio}</p>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <button class="btn btn-primary" onclick="startChat(${user.id})" style="margin-right: 10px;">
+                            <i class="fas fa-comment"></i> Chat
+                        </button>
+                        <button class="btn btn-outline" onclick="viewProfile(${user.id})">
+                            <i class="fas fa-user"></i> View Profile
+                        </button>
+                    </div>
+                `;
+
+                userGrid.appendChild(userCard);
+            });
+        }
+
+        // Search and filter functionality
+        function filterUsers() {
+            const searchTerm = document.querySelector('.search-input').value.toLowerCase();
+            const ageFilter = document.getElementById('filterAge').value;
+            const genderFilter = document.getElementById('filterGender').value;
+            const interestFilter = document.getElementById('filterInterest').value;
+
+            const filteredUsers = users.filter(user => {
+                let matches = true;
+
+                // Search term matching
+                if (searchTerm && !user.name.toLowerCase().includes(searchTerm) && 
+                    !user.bio.toLowerCase().includes(searchTerm)) {
+                    matches = false;
+                }
+
+                // Age filtering
+                if (ageFilter) {
+                    const [minAge, maxAge] = ageFilter === '46+' ? [46, 100] : ageFilter.split('-').map(Number);
+                    if (user.age < minAge || user.age > maxAge) {
+                        matches = false;
+                    }
+                }
+
+                // Gender filtering
+                if (genderFilter && user.gender !== genderFilter) {
+                    matches = false;
+                }
+
+                // Interest filtering
+                if (interestFilter && !user.interests.includes(interestFilter)) {
+                    matches = false;
+                }
+
+                return matches;
+            });
+
+            renderUsers(filteredUsers);
+        }
+
+        // Chat functionality
+        function startChat(userId) {
+            alert(`Starting chat with user ${userId}`);
+            window.location.href = 'chat.html';
+        }
+
+        // View profile
+        function viewProfile(userId) {
+            const user = users.find(u => u.id === userId);
+            if (user) {
+                alert(`Viewing ${user.name}'s detailed profile`);
+                // In actual application, this would redirect to user detail page
+            }
+        }
+
+        // Render users when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            renderUsers();
+            
+            // Bind search and filter events
+            document.querySelector('.search-input').addEventListener('input', debounce(filterUsers, 300));
+            document.querySelectorAll('.filter-select').forEach(select => {
+                select.addEventListener('change', filterUsers);
+            });
+        });
+
+        // Debounce function
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+    </script>
+</body>
+</html>
